@@ -35,14 +35,14 @@ public class MainActivity extends Activity {
         layout.setBackgroundColor(Color.WHITE);
 
         TextView title = new TextView(this);
-        title.setText("Fingerprint Volume");
+        title.setText("Fingerprint Volume V2");
         title.setTextSize(24);
         title.setTextColor(Color.BLACK);
 
         TextView description = new TextView(this);
         description.setText(
             "Pengatur volume POCO F4\n\n" +
-            "Aktifkan tombol melayang untuk membuka panel volume."
+            "Tes tombol melayang dan pemeriksaan gestur fingerprint."
         );
         description.setTextSize(16);
         description.setTextColor(Color.DKGRAY);
@@ -67,10 +67,18 @@ public class MainActivity extends Activity {
         volumeButton.setText("Tes Panel Volume");
         volumeButton.setOnClickListener(v -> showVolumePanel());
 
+        Button fingerprintButton = new Button(this);
+        fingerprintButton.setText("Tes Fingerprint V2");
+        fingerprintButton.setOnClickListener(v -> {
+            Intent intent = new Intent(this, FingerprintTestActivity.class);
+            startActivity(intent);
+        });
+
         layout.addView(title);
         layout.addView(description);
         layout.addView(enableButton);
         layout.addView(volumeButton);
+        layout.addView(fingerprintButton);
 
         setContentView(layout);
     }
