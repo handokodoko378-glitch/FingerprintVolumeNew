@@ -8,7 +8,7 @@
 
     <application
         android:allowBackup="false"
-        android:label="Fingerprint Volume"
+        android:label="Fingerprint Volume V2"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
 
         <activity
@@ -21,6 +21,10 @@
             </intent-filter>
 
         </activity>
+
+        <activity
+            android:name=".FingerprintTestActivity"
+            android:exported="false" />
 
         <service
             android:name=".FingerprintTestService"
